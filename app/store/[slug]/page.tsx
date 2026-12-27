@@ -26,8 +26,8 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 const PAGE_SIZE = 24;
 
 interface PageProps {
-  params: { slug: string };
-  searchParams: { page?: string };
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ page?: string }>;
 }
 
 interface StoreResponse {
@@ -52,7 +52,8 @@ const fetchStore = cache(
   },
 );
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata(props: PageProps): Promise<Metadata> {
+  const params = await props.params;
   const store = await fetchStore(params.slug, 1);
   if (!store) return { title: "Shop not found" };
   const { profile } = store.data;
@@ -73,7 +74,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default async function SellerStorePage({ params, searchParams }: PageProps) {
+export default async function SellerStorePage(props: PageProps) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const page = Math.max(1, Number(searchParams.page) || 1);
   const store = await fetchStore(params.slug, page);
   if (!store) notFound();

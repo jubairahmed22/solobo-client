@@ -28,7 +28,8 @@ function xmlResponse(entries: UrlEntry[]): Response {
   });
 }
 
-export async function GET(_req: Request, { params }: { params: { file: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ file: string }> }) {
+  const params = await props.params;
   // Strip the .xml extension the index appends.
   const key = params.file.replace(/\.xml$/i, "");
 

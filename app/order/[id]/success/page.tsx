@@ -8,10 +8,11 @@ export const metadata: Metadata = {
 };
 
 interface PageProps {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 
-export default function OrderSuccessPage({ params }: PageProps) {
+export default async function OrderSuccessPage(props: PageProps) {
+  const params = await props.params;
   return (
     <div className="flex min-h-screen flex-col bg-paper text-ink">
       <Navbar />

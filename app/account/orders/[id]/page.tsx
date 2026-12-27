@@ -7,9 +7,10 @@ export const metadata: Metadata = {
 };
 
 interface PageProps {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 
-export default function OrderDetailPage({ params }: PageProps) {
+export default async function OrderDetailPage(props: PageProps) {
+  const params = await props.params;
   return <OrderDetailClient orderId={params.id} />;
 }

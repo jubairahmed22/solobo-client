@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 interface SearchPageProps {
-  searchParams: Record<string, string | string[] | undefined>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }
 
 /**
@@ -28,7 +28,8 @@ interface SearchPageProps {
  * arriving without a query (browser autocomplete, "Search" link) still
  * get a useful experience.
  */
-export default function SearchPage({ searchParams }: SearchPageProps) {
+export default async function SearchPage(props: SearchPageProps) {
+  const searchParams = await props.searchParams;
   const rawQ = searchParams.q;
   const q = ((Array.isArray(rawQ) ? rawQ[0] : rawQ) ?? "").trim();
 

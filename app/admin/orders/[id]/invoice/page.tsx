@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 };
 
 interface PageProps {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 
 /**
@@ -17,6 +17,7 @@ interface PageProps {
  * binders and customer-support disputes where a record showing every
  * field is more valuable than a clean customer-facing receipt.
  */
-export default function AdminInvoicePage({ params }: PageProps) {
+export default async function AdminInvoicePage(props: PageProps) {
+  const params = await props.params;
   return <AdminInvoiceClient orderId={params.id} />;
 }

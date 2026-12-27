@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 interface PageProps {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 
 /**
@@ -18,6 +18,7 @@ interface PageProps {
  * backend endpoint. The dedicated page exists so the print stylesheet can
  * strip surrounding chrome without affecting the regular order detail view.
  */
-export default function CustomerInvoicePage({ params }: PageProps) {
+export default async function CustomerInvoicePage(props: PageProps) {
+  const params = await props.params;
   return <CustomerInvoiceClient orderId={params.id} />;
 }

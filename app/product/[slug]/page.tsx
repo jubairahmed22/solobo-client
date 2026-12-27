@@ -26,7 +26,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 export const revalidate = 60;
 
 interface PageProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 // Wrapped in React.cache so generateMetadata + the page body share a single
@@ -81,13 +81,15 @@ async function fetchCustomizationConfig(): Promise<PublicCustomizationConfig | n
   }
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata(props: PageProps): Promise<Metadata> {
+  const params = await props.params;
   const product = await fetchProduct(params.slug);
   if (!product) return { title: "Product not found" };
   return productMetadata(product);
 }
 
-export default async function ProductPage({ params }: PageProps) {
+export default async function ProductPage(props: PageProps) {
+  const params = await props.params;
   const [product, related, settings, customizationConfig] = await Promise.all([
     fetchProduct(params.slug),
     fetchRelated(params.slug),

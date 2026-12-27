@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 };
 
 interface PageProps {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 
 /**
@@ -15,6 +15,7 @@ interface PageProps {
  * invoice at /admin/orders/:id/invoice. See OrderStickerClient.tsx for the
  * design/data-source notes.
  */
-export default function OrderStickerPage({ params }: PageProps) {
+export default async function OrderStickerPage(props: PageProps) {
+  const params = await props.params;
   return <OrderStickerClient orderId={params.id} />;
 }

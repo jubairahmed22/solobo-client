@@ -96,11 +96,12 @@ async function fetchBrandLetters(): Promise<Set<string>> {
  * filter lives in the URL (`?letter=A`) so the active letter is shareable,
  * backable, and pre-rendered on the server.
  */
-export default async function BrandsPage({
-  searchParams,
-}: {
-  searchParams?: { letter?: string | string[] };
-}) {
+export default async function BrandsPage(
+  props: {
+    searchParams?: Promise<{ letter?: string | string[] }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const letter = normaliseLetter(searchParams?.letter);
 
   // Fan out both fetches in parallel - the filtered list for the grid + the

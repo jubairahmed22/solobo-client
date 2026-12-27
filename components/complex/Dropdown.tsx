@@ -8,7 +8,7 @@ import { useEscape } from "@/hooks/useEscape";
 interface DropdownContextValue {
   open: boolean;
   setOpen: (open: boolean) => void;
-  rootRef: React.RefObject<HTMLDivElement>;
+  rootRef: React.RefObject<HTMLDivElement | null>;
 }
 
 const DropdownContext = React.createContext<DropdownContextValue | null>(null);

@@ -15,7 +15,7 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:50001";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 interface PageProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 /* ───────────────────── SSR fetch ───────────────────── */
@@ -41,7 +41,8 @@ const fetchOffer = cache(async (slug: string): Promise<Offer | null> => {
 
 /* ───────────────────── Metadata ───────────────────── */
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata(props: PageProps): Promise<Metadata> {
+  const params = await props.params;
   const offer = await fetchOffer(params.slug);
   if (!offer) return { title: "Offer not found" };
   const url = `${SITE_URL}/offers/${offer.slug}`;
@@ -72,7 +73,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 /* ───────────────────── Page ───────────────────── */
 
-export default async function OfferDetailPage({ params }: PageProps) {
+export default async function OfferDetailPage(props: PageProps) {
+  const params = await props.params;
   const offer = await fetchOffer(params.slug);
   if (!offer) notFound();
 

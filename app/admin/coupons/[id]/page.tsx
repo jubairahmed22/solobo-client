@@ -1,10 +1,11 @@
 import * as React from "react";
 import { CouponFormClient } from "../CouponFormClient";
 
-export default function EditCouponPage({
-  params,
-}: {
-  params: { id: string };
-}) {
+export default async function EditCouponPage(
+  props: {
+    params: Promise<{ id: string }>;
+  }
+) {
+  const params = await props.params;
   return <CouponFormClient mode="edit" id={params.id} />;
 }

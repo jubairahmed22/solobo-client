@@ -14,8 +14,8 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:50001";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 interface PageProps {
-  params: { slug: string[] };
-  searchParams: Record<string, string | string[] | undefined>;
+  params: Promise<{ slug: string[] }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }
 
 // React.cache dedupes the category fetch shared by generateMetadata + the page.
@@ -90,7 +90,8 @@ async function fetchCategoryOffers(categoryId: string): Promise<Offer[]> {
   }
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata(props: PageProps): Promise<Metadata> {
+  const params = await props.params;
   const path = params.slug.join("/");
   const cat = await fetchCategory(path);
   if (!cat) {
@@ -99,7 +100,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return categoryMetadata(cat);
 }
 
-export default async function CategoryPage({ params }: PageProps) {
+export default async function CategoryPage(props: PageProps) {
+  const params = await props.params;
   const path = params.slug.join("/");
   const [category, initialProducts, brands] = await Promise.all([
     fetchCategory(path),

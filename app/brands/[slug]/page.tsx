@@ -13,7 +13,7 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:50001";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 interface PageProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 // React.cache dedupes the brand fetch shared by generateMetadata + the page.
@@ -53,7 +53,8 @@ async function fetchBrands(): Promise<BrandDetail[]> {
   }
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata(props: PageProps): Promise<Metadata> {
+  const params = await props.params;
   const brand = await fetchBrand(params.slug);
   if (!brand) return { title: "Brand not found" };
   // Canonical brand landing URL - also what the sitemap emits, and what
@@ -69,7 +70,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
  * out to /all-products" landing page - this IS the full browsing surface
  * now, so brand cards across the site link straight here.
  */
-export default async function BrandPage({ params }: PageProps) {
+export default async function BrandPage(props: PageProps) {
+  const params = await props.params;
   const [brand, initialProducts, brands] = await Promise.all([
     fetchBrand(params.slug),
     fetchInitialProducts(params.slug),
