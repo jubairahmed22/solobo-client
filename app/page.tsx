@@ -249,8 +249,8 @@ export default async function HomePage() {
         url={SITE_URL}
         logo={`${SITE_URL}/logo.png`}
         sameAs={[
-          "https://www.facebook.com/solobobd",
-          "https://www.instagram.com/solobobd",
+          "https://www.facebook.com/profile.php?id=61596170977626",
+          "https://www.instagram.com/solobo_sport",
         ]}
       />
       <WebsiteJsonLd url={SITE_URL} />

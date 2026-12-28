@@ -64,7 +64,7 @@ export function Footer() {
             </p>
             <div className="mt-2 flex gap-3">
               <a
-                href="https://instagram.com/solobobd"
+                href="https://www.instagram.com/solobo_sport"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-neutral-400 hover:text-accent transition-colors text-sm font-medium"
@@ -72,7 +72,7 @@ export function Footer() {
                 Instagram
               </a>
               <a
-                href="https://facebook.com/solobobd"
+                href="https://www.facebook.com/profile.php?id=61596170977626"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-neutral-400 hover:text-accent transition-colors text-sm font-medium"

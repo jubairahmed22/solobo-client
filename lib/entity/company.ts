@@ -33,8 +33,8 @@ export const COMPANY = {
   areaServed: "BD",
   currency: "BDT",
   sameAs: [
-    "https://facebook.com/solobobd",
-    "https://instagram.com/solobobd",
+    "https://www.facebook.com/profile.php?id=61596170977626",
+    "https://www.instagram.com/solobo_sport",
   ],
   email: "teamsolobo@gmail.com",
 } as const;

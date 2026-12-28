@@ -99,8 +99,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           url={siteUrl}
           logo={`${siteUrl}/icon.png`}
           sameAs={[
-            "https://facebook.com/solobobd",
-            "https://instagram.com/solobobd",
+            "https://www.facebook.com/profile.php?id=61596170977626",
+            "https://www.instagram.com/solobo_sport",
           ]}
           contact={{ contactType: "customer service", areaServed: "BD" }}
         />
