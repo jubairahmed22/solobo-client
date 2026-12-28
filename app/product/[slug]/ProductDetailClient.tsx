@@ -1609,21 +1609,21 @@ export function ProductDetailClient({ product, customizationConfig, siteSettings
               )
             ) : null}
 
-            {/* Add to cart - Flowbite primary in the Solobo accent */}
+            {/* Add to cart - secondary */}
             <button
               type="button"
               onClick={onAddToCart}
-              className="flex h-[48px] w-full items-center justify-center gap-[8px] rounded-lg bg-accent text-[15px] font-semibold text-white transition-all hover:bg-accent-dark active:scale-[0.99]"
+              className="flex h-[48px] w-full items-center justify-center gap-[8px] rounded-lg border border-neutral-300 bg-white text-[15px] font-semibold text-neutral-900 transition-all hover:bg-neutral-100 active:scale-[0.99]"
             >
               <ShoppingCart className="h-[18px] w-[18px]" aria-hidden />
               Add to cart
             </button>
 
-            {/* Buy now - Flowbite alternative */}
+            {/* Buy now - primary, in the Solobo accent */}
             <button
               type="button"
               onClick={onBuyNow}
-              className="flex h-[48px] w-full items-center justify-center rounded-lg border border-neutral-300 bg-white text-[15px] font-semibold text-neutral-900 transition-all hover:bg-neutral-100 active:scale-[0.99]"
+              className="flex h-[48px] w-full items-center justify-center rounded-lg bg-accent text-[15px] font-semibold text-white transition-all hover:bg-accent-dark active:scale-[0.99]"
             >
               Buy now
             </button>
