@@ -61,7 +61,7 @@ export function trackProductView(p: {
   category?: string;
   brand?: string;
 }): void {
-  track("product_view", {
+  const eventId = track("product_view", {
     value: p.price,
     currency: p.currency,
     props: {
@@ -78,7 +78,7 @@ export function trackProductView(p: {
     content_name: p.title,
     value: p.price,
     currency: p.currency,
-  });
+  }, eventId); // same id the server sends to Meta, so it counts once
 }
 
 export function trackProductListView(p: {
@@ -102,7 +102,7 @@ export function trackAddToCart(p: {
   qty: number;
   variantId?: string;
 }): void {
-  track("add_to_cart", {
+  const eventId = track("add_to_cart", {
     value: p.price * p.qty,
     currency: p.currency,
     props: {
@@ -119,7 +119,7 @@ export function trackAddToCart(p: {
     content_name: p.title,
     value: p.price * p.qty,
     currency: p.currency,
-  });
+  }, eventId); // same id the server sends to Meta, so it counts once
 }
 
 export function trackBeginCheckout(p: { value: number; currency: string; items: number }): void {

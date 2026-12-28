@@ -245,7 +245,7 @@ class Analytics {
 
   /* ── Public tracking API ── */
 
-  track(name: AnalyticsEventName, payload: TrackPayload = {}): void {
+  track(name: AnalyticsEventName, payload: TrackPayload = {}): string | undefined {
     if (typeof window === "undefined") return;
     if (!this.initialized) this.init();
     if (this.consent === "denied") return; // hard stop on opt-out
@@ -288,6 +288,7 @@ class Analytics {
     } else {
       this.scheduleFlush();
     }
+    return id;
   }
 
   /* ── Queue management ── */
@@ -486,8 +487,8 @@ export const analytics = new Analytics();
 export function initAnalytics(options?: { consentRequired?: boolean }): void {
   analytics.init(options);
 }
-export function track(name: AnalyticsEventName, payload?: TrackPayload): void {
-  analytics.track(name, payload);
+export function track(name: AnalyticsEventName, payload?: TrackPayload): string | undefined {
+  return analytics.track(name, payload);
 }
 export function setAnalyticsConsent(state: ConsentState): void {
   analytics.setConsent(state);
