@@ -135,7 +135,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
             <button
               type="button"
               onClick={handleAddToCart}
-              className="flex w-full items-center justify-center gap-1.5 bg-accent py-3 text-[11px] font-bold uppercase tracking-widest text-white hover:bg-accent-dark"
+              className="flex w-full items-center justify-center gap-1.5 border border-neutral-300 bg-white py-3 text-[11px] font-bold uppercase tracking-widest text-neutral-900 hover:bg-neutral-100"
             >
               <ShoppingCart className="h-3.5 w-3.5" aria-hidden />
               Add to Cart
@@ -215,7 +215,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
         type="button"
         onClick={handleAddToCart}
         aria-label={`Add ${product.title} to cart`}
-        className="flex h-9 w-full shrink-0 items-center justify-center gap-1.5 bg-accent text-[11px] font-bold uppercase tracking-widest text-white transition-colors duration-150 active:bg-accent-dark lg:hidden"
+        className="flex h-9 w-full shrink-0 items-center justify-center gap-1.5 border border-neutral-300 bg-white text-[11px] font-bold uppercase tracking-widest text-neutral-900 transition-colors duration-150 active:bg-neutral-100 lg:hidden"
       >
         <ShoppingCart className="h-3.5 w-3.5" aria-hidden />
         Add to Cart

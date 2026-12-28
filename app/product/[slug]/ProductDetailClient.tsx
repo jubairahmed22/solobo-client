@@ -1729,7 +1729,7 @@ export function ProductDetailClient({ product, customizationConfig, siteSettings
           <button
             type="button"
             onClick={onAddToCart}
-            className="flex h-[40px] shrink-0 items-center gap-1.5 rounded-xl bg-accent px-4 text-[12px] font-bold uppercase tracking-wide text-paper transition-all hover:bg-accent/90 active:scale-[0.98]"
+            className="flex h-[40px] shrink-0 items-center gap-1.5 rounded-xl border border-neutral-300 bg-white px-4 text-[12px] font-bold uppercase tracking-wide text-neutral-900 transition-all hover:bg-neutral-100 active:scale-[0.98]"
           >
             <ShoppingCart className="h-4 w-4" aria-hidden />
             Add to Cart
