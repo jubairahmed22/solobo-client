@@ -81,6 +81,12 @@ export function ProductCard({ product, className }: ProductCardProps) {
     toast({ title: "Added to cart", description: product.title, tone: "success" });
   };
 
+  const handleBuyNow = (e: React.MouseEvent) => {
+    handleAddToCart(e);
+    // Size/option products were already sent to their product page.
+    if (!needsVariantChoice) router.push("/checkout");
+  };
+
   return (
     /*
      * Outer wrapper is a div so the wishlist + ATC buttons are siblings of the
@@ -131,14 +137,21 @@ export function ProductCard({ product, className }: ProductCardProps) {
           </div>
 
           {/* Desktop hover ATC — slides up from image bottom, hidden on mobile */}
-          <div className="absolute inset-x-0 bottom-0 hidden translate-y-full transition-transform duration-200 ease-out group-hover:translate-y-0 lg:flex">
+          <div className="absolute inset-x-0 bottom-0 hidden translate-y-full flex-col transition-transform duration-200 ease-out group-hover:translate-y-0 lg:flex">
             <button
               type="button"
               onClick={handleAddToCart}
-              className="flex w-full items-center justify-center gap-1.5 border border-neutral-300 bg-white py-3 text-[11px] font-bold uppercase tracking-widest text-neutral-900 hover:bg-neutral-100"
+              className="flex w-full items-center justify-center gap-1.5 border border-neutral-300 bg-white h-9 text-[11px] font-bold uppercase tracking-widest text-neutral-900 hover:bg-neutral-100"
             >
               <ShoppingCart className="h-3.5 w-3.5" aria-hidden />
               Add to Cart
+            </button>
+            <button
+              type="button"
+              onClick={handleBuyNow}
+              className="flex w-full items-center justify-center bg-accent h-9 text-[11px] font-bold uppercase tracking-widest text-white hover:bg-accent-dark"
+            >
+              Buy now
             </button>
           </div>
         </div>
@@ -219,6 +232,14 @@ export function ProductCard({ product, className }: ProductCardProps) {
       >
         <ShoppingCart className="h-3.5 w-3.5" aria-hidden />
         Add to Cart
+      </button>
+      <button
+        type="button"
+        onClick={handleBuyNow}
+        aria-label={`Buy ${product.title} now`}
+        className="flex h-9 w-full shrink-0 items-center justify-center bg-accent text-[11px] font-bold uppercase tracking-widest text-white transition-colors duration-150 active:bg-accent-dark lg:hidden"
+      >
+        Buy now
       </button>
     </div>
   );

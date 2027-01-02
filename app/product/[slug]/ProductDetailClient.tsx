@@ -1718,21 +1718,30 @@ export function ProductDetailClient({ product, customizationConfig, siteSettings
       >
         <div className="mx-auto flex w-full items-center gap-2 px-2 pt-[12px]" style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}>
           {heroImage ? (
-            <div className="relative h-[40px] w-[40px] shrink-0 overflow-hidden rounded-lg border border-neutral-200">
+            <div className="relative hidden h-[40px] w-[40px] shrink-0 sm:block overflow-hidden rounded-lg border border-neutral-200">
               <Image src={heroImage.url} alt="" fill sizes="40px" className="object-cover" />
             </div>
           ) : null}
           <div className="flex min-w-0 flex-1 flex-col">
             <p className="truncate text-[11px] text-neutral-500">{product.title}</p>
-            <p className="text-sm font-bold text-ink">{formatPrice(totalPrice, product.currency)}</p>
+            <p className="whitespace-nowrap text-sm font-bold text-ink">{formatPrice(totalPrice, product.currency)}</p>
           </div>
           <button
             type="button"
             onClick={onAddToCart}
-            className="flex h-[40px] shrink-0 items-center gap-1.5 rounded-xl border border-neutral-300 bg-white px-4 text-[12px] font-bold uppercase tracking-wide text-neutral-900 transition-all hover:bg-neutral-100 active:scale-[0.98]"
+            aria-label="Add to cart"
+            className="flex h-[40px] shrink-0 items-center gap-1.5 rounded-xl border border-neutral-300 bg-white px-[14px] text-[12px] font-bold uppercase tracking-wide text-neutral-900 transition-all hover:bg-neutral-100 active:scale-[0.98]"
           >
-            <ShoppingCart className="h-4 w-4" aria-hidden />
-            Add to Cart
+            <ShoppingCart className="h-[18px] w-[18px]" aria-hidden />
+            {/* Icon only on phones, to leave room for Buy now */}
+            <span className="hidden sm:inline">Add to Cart</span>
+          </button>
+          <button
+            type="button"
+            onClick={onBuyNow}
+            className="flex h-[40px] shrink-0 items-center rounded-xl bg-accent px-[18px] text-[12px] font-bold uppercase tracking-wide text-white transition-all hover:bg-accent-dark active:scale-[0.98]"
+          >
+            Buy now
           </button>
         </div>
       </div>
